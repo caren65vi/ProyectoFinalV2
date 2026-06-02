@@ -1,0 +1,485 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+.reportar {
+  min-height: calc(100vh - 64px);
+  position: relative;
+}
+
+.reportarDashboard {
+  inset: -32px;
+  overflow: hidden;
+  padding: 32px;
+  position: absolute;
+}
+
+.reportarBackdrop {
+  background: var(--overlayBg);
+  inset: -32px;
+  position: fixed;
+  z-index: 10;
+}
+
+.reportarModal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  left: 50%;
+  max-height: calc(100vh - 48px);
+  max-width: 540px;
+  overflow-y: auto;
+  position: fixed;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 40px);
+  z-index: 11;
+}
+
+.reportarHeader {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 24px;
+}
+
+.reportarTitle {
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.reportarClose {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  padding: 7px;
+}
+
+.reportarClose:hover {
+  background: var(--surfaceSoft);
+}
+
+.reportarForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 24px 0;
+}
+
+.reportarField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.reportarField > span {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.reportarField b {
+  color: var(--danger);
+}
+
+.reportarField input,
+.reportarField select,
+.reportarField textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 15px;
+  padding: 10px 12px;
+  resize: vertical;
+  width: 100%;
+}
+
+.reportarField input:focus,
+.reportarField select:focus,
+.reportarField textarea:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accentSoft);
+}
+
+.reportarPhotoActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reportarPhotoButton {
+  align-items: center;
+  background: rgba(11, 117, 14, 0.12);
+  border: none;
+  border-radius: 999px;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  font-weight: 700;
+  justify-content: center;
+  padding: 10px 16px;
+  transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.reportarPhotoButton:hover,
+.reportarPhotoButton:focus-visible {
+  background: rgba(11, 117, 14, 0.18);
+  transform: translateY(-1px);
+}
+
+.reportarPhotoButton--secondary {
+  background: rgba(22, 149, 134, 0.14);
+}
+
+.reportarPhoto {
+  align-items: center;
+  border-radius: 12px;
+  color: var(--textMuted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  min-height: 96px;
+  padding: 14px;
+  text-align: center;
+  background: var(--surfaceSoft);
+}
+
+.reportarPhoto img {
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.reportarPhotoSelected {
+  background: rgba(22, 149, 134, 0.12);
+  color: var(--text);
+}
+
+.reportarPhoto strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cameraModalOverlay {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  bottom: 0;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 20;
+}
+
+.cameraModal {
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  max-width: 420px;
+  padding: 20px;
+  width: min(100%, 420px);
+}
+
+.cameraModal h2 {
+  color: var(--text);
+  font-size: 1.15rem;
+  margin-bottom: 16px;
+}
+
+.cameraError {
+  color: var(--dangerHover);
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.cameraPreview {
+  border-radius: 14px;
+  height: 280px;
+  object-fit: cover;
+  width: 100%;
+  background: #000;
+}
+
+.cameraActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.cameraCaptureButton,
+.cameraCancelButton {
+  flex: 1 1 48%;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 12px 14px;
+}
+
+.cameraCaptureButton {
+  background: var(--primary);
+  color: #fff;
+}
+
+.cameraCancelButton {
+  background: var(--surfaceSoft);
+  color: var(--text);
+}
+
+.reportarPhoto strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.reportarPhoto input {
+  display: none;
+}
+
+.reportarLocationCard {
+  align-items: center;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 2px 4px;
+}
+
+.reportarLocationInfo {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  gap: 6px;
+  min-width: 0;
+}
+
+.reportarLocationInfo svg {
+  color: var(--success);
+  flex-shrink: 0;
+  font-size: 16px !important;
+}
+
+.reportarLocationLabel {
+  color: var(--textMuted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.reportarLocationLabel + strong {
+  background: var(--accentSoft);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  margin-left: 4px;
+}
+
+.reportarLocationCoords {
+  color: var(--textSubtle);
+  font-size: 11px;
+  margin-left: 22px;
+  width: 100%;
+}
+
+.reportarLocationActions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.reportarLocationBtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--textMuted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.reportarLocationBtn:hover:not(:disabled),
+.reportarLocationBtn:focus-visible:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accentSoft);
+}
+
+.reportarLocationBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.reportarLocationBtn--secondary {
+  border-color: var(--border);
+  color: var(--textSubtle);
+}
+
+.reportarMapEmbed {
+  border: none;
+  border-radius: 10px;
+  height: 180px;
+  margin-top: 2px;
+  width: 100%;
+}
+
+.reportarError {
+  background: var(--dangerSoft);
+  border-radius: 8px;
+  color: var(--dangerHover);
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
+.reportarSuccess {
+  background: rgba(11, 117, 14, 0.12);
+  border: 1px solid rgba(11, 117, 14, 0.25);
+  border-radius: 10px;
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 12px;
+}
+
+.reportarActions {
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin: 2px -24px 0;
+  padding: 14px 24px;
+}
+
+.reportarCancel,
+.reportarSave {
+  justify-content: center;
+  min-width: 138px;
+}
+
+@media (max-width: 1024px) {
+  .reportar {
+    margin: 0;
+    min-height: auto;
+    background: var(--bg);
+  }
+
+  .reportarDashboard,
+  .reportarBackdrop {
+    display: none;
+  }
+
+  .reportarModal {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    left: 0;
+    position: relative;
+    top: 0;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    background: var(--surface);
+  }
+
+  .reportarHeader,
+  .reportarForm {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .reportarHeader {
+    gap: 12px;
+  }
+
+  .reportarForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: visible;
+    padding-bottom: 20px;
+  }
+
+  .reportarActions {
+    margin: 0;
+    padding: 16px;
+    gap: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: stretch;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .reportarActions .btn {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .reportarModal {
+    padding-bottom: 0;
+  }
+
+  .reportarTitle {
+    font-size: 18px;
+  }
+
+  .reportarField input,
+  .reportarField select,
+  .reportarField textarea {
+    padding: 12px 14px;
+  }
+
+  .reportarPhoto {
+    min-height: 120px;
+    padding: 16px;
+  }
+
+  .reportarPhoto strong {
+    font-size: 14px;
+  }
+
+  .reportarLocation {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .reportarLocation strong {
+    margin-left: 0;
+    width: 100%;
+    padding: 6px 10px;
+  }
+
+  .reportarError {
+    font-size: 14px;
+  }
+
+  .reportarActions {
+    gap: 12px;
+  }
+}

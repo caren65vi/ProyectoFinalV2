@@ -1,0 +1,340 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+:root {
+  color-scheme: light;
+
+  --bg: #f5f7f4;
+  --surface: #ffffff;
+  --surfaceSoft: #eaf0e9;
+  --navDashBg: #f0f4ef;
+  --navUserBg: #e8ede7;
+  --border: #c4d0c3;
+
+  --text: #222222;
+  --textMuted: #5a6b59;
+  --textSubtle: #8fa08e;
+  --textH: #1a2e19;
+
+  --primary: #0B750E;
+  --primaryHover: #095c0b;
+  --primaryContrast: #ffffff;
+  --accent: #169586;
+  --accentHover: #117a6d;
+  --accentLight: #4dbfb0;
+  --accentSoft: rgba(22, 149, 134, 0.12);
+  --accentActive: rgba(22, 149, 134, 0.20);
+
+  --success: #0B750E;
+  --warning: #EDB02E;
+  --danger: #E81312;
+  --dangerSoft: rgba(232, 19, 18, 0.10);
+  --dangerBorder: rgba(232, 19, 18, 0.35);
+  --dangerHover: #c41010;
+  --info: #005A7E;
+
+  --socialBg: #eaf0e9;
+  --overlayBg: rgba(34, 34, 34, 0.50);
+  --navShadow: 6px 0 40px rgba(11, 117, 14, 0.15);
+  --cardShadow: 0 4px 20px rgba(34, 34, 34, 0.08);
+  --shadow: 0 8px 32px rgba(34, 34, 34, 0.14);
+
+  --btnRadius: 6px;
+  --btnPadding: 10px 18px;
+  --btnShadow: 0 4px 16px rgba(11, 117, 14, 0.24);
+  --btnShadowAccent: 0 8px 28px rgba(11, 117, 14, 0.30);
+  --btnFocusRing: rgba(11, 117, 14, 0.32);
+  --btnActiveShadow: 0 4px 12px rgba(34, 34, 34, 0.18), inset 0 2px 6px rgba(34, 34, 34, 0.12);
+  --btnShine: linear-gradient(120deg, rgba(255, 255, 255, 0.04) 0%, rgba(11, 117, 14, 0.14) 50%, rgba(255, 255, 255, 0.04) 100%);
+  --btnPulseStart: rgba(11, 117, 14, 0.30);
+  --btnPulseEnd: rgba(11, 117, 14, 0);
+
+  --loginBg: linear-gradient(135deg, #f5f7f4 0%, #dff0de 50%, #edf5ec 100%);
+  --loginGlowLeft: radial-gradient(ellipse at 20% 50%, rgba(11, 117, 14, 0.12) 0%, transparent 60%);
+  --loginGlowRight: radial-gradient(ellipse at 80% 20%, rgba(22, 149, 134, 0.12) 0%, transparent 50%);
+  --loginCardBg: rgba(255, 255, 255, 0.97);
+  --loginFieldBg: #f5f7f4;
+  --loginPlaceholder: #8fa08e;
+  --loginDividerText: #8fa08e;
+  --loginAlertBg: rgba(232, 19, 18, 0.10);
+  --loginAlertText: #9e0e0e;
+  --loginButtonBg: linear-gradient(135deg, #0B750E 0%, #095c0b 100%);
+  --loginButtonHoverBg: linear-gradient(135deg, #095c0b 0%, #169586 100%);
+  --loginButtonShadow: 0 6px 18px rgba(11, 117, 14, 0.28), 0 0 10px rgba(22, 149, 134, 0.10);
+  --loginButtonHoverShadow: 0 10px 35px rgba(11, 117, 14, 0.36), 0 0 30px rgba(22, 149, 134, 0.18);
+
+  --udla-verde: #0B750E;
+  --udla-rojo: #E81312;
+  --udla-negro: #222222;
+  --udla-teal: #169586;
+  --udla-azul-marino: #005A7E;
+  --udla-dorado: #EDB02E;
+  --udla-verde-claro: #34AB1E;
+  --udla-rojo-oscuro: #A6141D;
+  --udla-naranja: #E47113;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #0f1117;
+    --surface: #161b27;
+    --surfaceSoft: #1d2235;
+    --navDashBg: #131825;
+    --navUserBg: #0d1220;
+    --border: #252d40;
+
+    --text: #dde3f0;
+    --textMuted: #8892a8;
+    --textSubtle: #4e5870;
+    --textH: #dde3f0;
+
+    --primary: #34AB1E;
+    --primaryHover: #2d9219;
+    --primaryContrast: #0f1117;
+    --accent: #4dbfb0;
+    --accentHover: #3aa89a;
+    --accentLight: #7dd4cc;
+    --accentSoft: rgba(77, 191, 176, 0.12);
+    --accentActive: rgba(77, 191, 176, 0.20);
+
+    --success: #34AB1E;
+    --warning: #EDB02E;
+    --danger: #f04140;
+    --dangerSoft: rgba(240, 65, 64, 0.10);
+    --dangerBorder: rgba(240, 65, 64, 0.35);
+    --dangerHover: #f47170;
+    --info: #4dbfb0;
+
+    --socialBg: #1d2235;
+    --overlayBg: rgba(0, 0, 0, 0.65);
+    --navShadow: 6px 0 40px rgba(0, 0, 0, 0.70);
+    --cardShadow: 0 4px 20px rgba(0, 0, 0, 0.40);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.60);
+
+    --btnShadow: 0 4px 16px rgba(52, 171, 30, 0.24);
+    --btnShadowAccent: 0 8px 28px rgba(52, 171, 30, 0.32);
+    --btnFocusRing: rgba(52, 171, 30, 0.40);
+    --btnActiveShadow: 0 4px 12px rgba(0, 0, 0, 0.40), inset 0 2px 6px rgba(0, 0, 0, 0.20);
+    --btnShine: linear-gradient(120deg, rgba(255, 255, 255, 0.02) 0%, rgba(77, 191, 176, 0.14) 50%, rgba(255, 255, 255, 0.02) 100%);
+    --btnPulseStart: rgba(52, 171, 30, 0.35);
+    --btnPulseEnd: rgba(52, 171, 30, 0);
+
+    --loginBg: linear-gradient(135deg, #080a10 0%, #0f1117 50%, #0b0e18 100%);
+    --loginGlowLeft: radial-gradient(ellipse at 20% 50%, rgba(11, 117, 14, 0.14) 0%, transparent 60%);
+    --loginGlowRight: radial-gradient(ellipse at 80% 20%, rgba(77, 191, 176, 0.10) 0%, transparent 50%);
+    --loginCardBg: rgba(22, 27, 39, 0.98);
+    --loginFieldBg: #0f1117;
+    --loginPlaceholder: #4e5870;
+    --loginDividerText: #4e5870;
+    --loginAlertBg: rgba(232, 19, 18, 0.15);
+    --loginAlertText: #f4a0a0;
+    --loginButtonBg: linear-gradient(135deg, #0B750E 0%, #086b0b 100%);
+    --loginButtonHoverBg: linear-gradient(135deg, #0d8c11 0%, #169586 100%);
+    --loginButtonShadow: 0 6px 18px rgba(11, 117, 14, 0.45), 0 0 10px rgba(52, 171, 30, 0.12);
+    --loginButtonHoverShadow: 0 10px 35px rgba(11, 117, 14, 0.60), 0 0 30px rgba(77, 191, 176, 0.22);
+  }
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accentSoft);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#nextSteps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#nextSteps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--textH);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--socialBg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .buttonIcon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}

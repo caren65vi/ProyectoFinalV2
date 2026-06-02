@@ -1,0 +1,103 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.datosSummary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-top: 24px;
+  padding: 24px;
+  box-shadow: var(--cardShadow);
+}
+
+.datosSummaryHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.datosSummaryHeader span {
+  color: var(--textMuted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.datosSummaryHeader h2 {
+  color: var(--text);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.datosCards {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+}
+
+.datosCard {
+  background: var(--surfaceSoft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 16px;
+}
+
+.datosCard strong {
+  color: var(--text);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.datosCard p {
+  color: var(--textMuted);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.datosCard--primary {
+  border-color: rgba(22, 149, 134, 0.3);
+}
+
+.datosCard--abierto,
+.datosCard--reportado {
+  border-color: rgba(22, 149, 134, 0.25);
+}
+
+.datosCard--proceso,
+.datosCard--analisis {
+  border-color: rgba(237, 176, 46, 0.35);
+}
+
+.datosCard--cerrado,
+.datosCard--resuelto {
+  border-color: rgba(11, 117, 14, 0.25);
+}
+
+.datosError {
+  background: var(--dangerSoft);
+  border: 1px solid var(--dangerBorder);
+  border-radius: 10px;
+  color: var(--dangerHover);
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+}
+
+@media (max-width: 920px) {
+  .datosCards {
+    grid-template-columns: repeat(2, minmax(130px, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .datosCards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
