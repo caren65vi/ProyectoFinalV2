@@ -114,6 +114,16 @@ const ImprimirAdmin = () => {
   const genDate = fmt(new Date().toISOString())
   const rangoLabel = `${fmtShort(fechaInicio)} — ${fmtShort(fechaFin)}`
 
+  const escapeHtml = (str) => {
+    if (str == null) return '—'
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+  }
+
   const handlePrint = () => {
     const titulo   = entidad === 'incidentes' ? 'Reporte de Incidentes' : 'Listado de Usuarios'
     const logoUrl  = new URL(logoPng, window.location.href).href
@@ -128,19 +138,19 @@ const ImprimirAdmin = () => {
           const eMeta = ESTADO_META[eNorm]
           return `<tr class="${idx % 2 === 1 ? 'par' : ''}">
             <td class="celda-num">${idx + 1}</td>
-            <td class="celda-tipo" style="color:${tipo?.color ?? '#333'}">${tipo?.label ?? inc.tipo ?? '—'}</td>
-            <td>${inc.descripcion?.slice(0, 90) ?? '—'}</td>
-            <td>${inc.ubicacionTextual ?? '—'}</td>
+            <td class="celda-tipo" style="color:${tipo?.color ?? '#333'}">${tipo?.label ?? escapeHtml(inc.tipo)}</td>
+            <td>${escapeHtml(inc.descripcion?.slice(0, 90))}</td>
+            <td>${escapeHtml(inc.ubicacionTextual)}</td>
             <td class="celda-fecha">${fmtShort(inc.createdAt ?? inc.fecha)}</td>
-            <td><span class="badge" style="border-color:${eMeta?.color ?? '#999'};color:${eMeta?.color ?? '#999'}">${eMeta?.label ?? eNorm}</span></td>
+            <td><span class="badge" style="border-color:${eMeta?.color ?? '#999'};color:${eMeta?.color ?? '#999'}">${eMeta?.label ?? escapeHtml(eNorm)}</span></td>
           </tr>`
         }).join('')
       : usuariosFiltrados.map((u, idx) => {
           const rc = u.rol === 'admin' ? '#005A7E' : '#169586'
           return `<tr class="${idx % 2 === 1 ? 'par' : ''}">
             <td class="celda-num">${idx + 1}</td>
-            <td><strong>${u.nombre || '(Sin nombre)'}</strong></td>
-            <td>${u.email || '—'}</td>
+            <td><strong>${escapeHtml(u.nombre) || '(Sin nombre)'}</strong></td>
+            <td>${escapeHtml(u.email)}</td>
             <td><span class="badge" style="border-color:${rc};color:${rc}">${u.rol === 'admin' ? 'Administrador' : 'Usuario'}</span></td>
             <td class="celda-fecha">${fmtShort(u.creadoEn)}</td>
           </tr>`

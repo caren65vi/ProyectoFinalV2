@@ -59,6 +59,7 @@ export class Incidence {
   constructor(data = {}) {
     this.id = data.id || generateId()
     this.tipo = data.tipo || null
+    this.tipoPersonalizado = (data.tipo === 'otro' && data.tipoPersonalizado) ? data.tipoPersonalizado : null
     this.foto = data.foto || null
     this.fecha = data.fecha || new Date().toISOString()
     this.descripcion = data.descripcion || null
@@ -75,6 +76,7 @@ export class Incidence {
     return {
       id: this.id,
       tipo: this.tipo,
+      tipoPersonalizado: this.tipoPersonalizado,
       foto: this.foto,
       fecha: this.fecha,
       descripcion: this.descripcion,
